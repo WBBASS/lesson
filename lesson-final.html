@@ -238,6 +238,8 @@ body { background: #ffffff; }
 .ap .ap-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 14px auto 0; padding: 12px 18px; border-radius: 18px; background: #e3f0f2; width: fit-content; max-width: 100%; }
 .ap .ap-free .badge { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; color: #fff; background: linear-gradient(180deg, var(--brand), #2a8aa0); border-radius: 999px; padding: 2px 6px; }
 .ap .ap-free b { font-size: 15px; font-weight: 700; margin-right: 4px; }
+.ap .ap-sec--gray .ap-who li { background: var(--paper); }
+.ap .ap-sec:not(.ap-sec--gray) .ap-flow { background: var(--gray); }
 </style>
 
 <div class="ap">
@@ -258,7 +260,7 @@ body { background: #ffffff; }
   </header>
 
 
-  <section class="ap-sec">
+  <section class="ap-sec ap-sec--gray">
     <div class="ap-wrap">
       <p class="ap-eyebrow">이런 분이라면</p>
       <h2 class="ap-h2">지금 못 쳐도 괜찮아요.<br>제대로 배우면 늘어요.</h2>
@@ -273,7 +275,7 @@ body { background: #ffffff; }
     </div>
   </section>
 
-  <section class="ap-sec ap-sec--gray">
+  <section class="ap-sec">
     <div class="ap-wrap">
       <p class="ap-eyebrow">커리큘럼</p>
       <h2 class="ap-h2">배운 건 바로,<br>음악이 됩니다.</h2>
@@ -294,7 +296,7 @@ body { background: #ffffff; }
     </div>
   </section>
 
-  <section class="ap-sec ap-sec--price" id="ap-price">
+  <section class="ap-sec ap-sec--price ap-sec--gray" id="ap-price">
     <div class="ap-wrap">
       <h2 class="ap-h2">레슨비와 시간</h2>
       <div class="pc-grid">
@@ -330,7 +332,7 @@ body { background: #ffffff; }
     </div>
   </section>
 
-  <section class="ap-sec ap-sec--gray">
+  <section class="ap-sec">
     <div class="ap-wrap c3-wrap">
       <div class="c3-head"><p class="ap-eyebrow">FAQ</p><h2 class="ap-h2" style="white-space:nowrap">자주 묻는 질문</h2></div>
       <div class="c3-list" data-acc>
@@ -348,7 +350,7 @@ body { background: #ffffff; }
     </div>
   </section>
 
-  <section class="ap-sec ap-sec--contact" id="contact">
+  <section class="ap-sec ap-sec--contact ap-sec--gray" id="contact">
     <div class="ap-wrap">
       <h2 class="ap-h2" style="white-space:nowrap">궁금한 건, 편하게.</h2>
       <p class="ap-lead">"완전 처음인데 괜찮을까요?"도 좋은 질문이에요.</p>
@@ -357,7 +359,7 @@ body { background: #ffffff; }
         <a class="ap-ct i" href="https://www.instagram.com/wanbybass/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="20" cy="20" r="6" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="27.2" cy="12.8" r="1.8" fill="#fff"/></svg><span>인스타그램<small>@wanbybass</small></span></a>
         <a class="ap-ct k" href="https://pf.kakao.com/_CxckxnT" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#191600"/><path d="M20 10c-6.1 0-11 3.9-11 8.6 0 3 2 5.7 5 7.2l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.6.1 1.2.1 1.8.1 6.1 0 11-3.9 11-8.7S26.1 10 20 10z" fill="#fee500"/></svg><span>카카오채널<small>wanbybass</small></span></a>
       </div>
-      <p class="ap-foot">WANBY BASS LAB · 완비베이스랩<span class="ap-ver">v1.13</span></p>
+      <p class="ap-foot">WANBY BASS LAB · 완비베이스랩<span class="ap-ver">v1.14</span></p>
     </div>
   </section>
 
