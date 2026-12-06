@@ -235,6 +235,9 @@ body { background: #ffffff; }
 .ap .freeD .badge { position: absolute; top: 10px; right: 10px; font-size: 8.5px; font-weight: 700; letter-spacing: .06em; color: #fff; background: linear-gradient(180deg, var(--brand), #2a8aa0); border-radius: 999px; padding: 2px 6px; }
 .ap .chips { display: flex; flex-wrap: nowrap; justify-content: center; gap: 4px; }
 .ap .chips span { font-size: 11.5px; font-weight: 600; color: var(--brand); background: #fff; border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+.ap .ap-free { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 14px auto 0; padding: 12px 18px; border-radius: 18px; background: #e3f0f2; width: fit-content; max-width: 100%; }
+.ap .ap-free .badge { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; color: #fff; background: linear-gradient(180deg, var(--brand), #2a8aa0); border-radius: 999px; padding: 2px 6px; }
+.ap .ap-free b { font-size: 15px; font-weight: 700; margin-right: 4px; }
 </style>
 
 <div class="ap">
@@ -254,37 +257,14 @@ body { background: #ffffff; }
     </div>
   </header>
 
-  <section class="ap-sec ap-sec--gray">
-    <div class="ap-wrap">
-      <p class="ap-eyebrow">취미생 환영</p>
-      <h2 class="ap-h2">시작하는 데<br>잘할 필요는 없어요.</h2>
-      <div class="ap-three ap-three--4">
-        <div>
-          <span class="ap-ic"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="15" cy="10" r="4.5"/><path d="M6 26c1-5 4.5-7.5 9-7.5s8 2.5 9 7.5"/></svg></span>
-          <h3>왕초보 OK</h3><p>베이스를 처음 잡아도<br>자세부터 차근차근 1:1로.</p>
-        </div>
-        <div>
-          <span class="ap-ic"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 26V14"/><path d="M15 16c0-5-4-8-9-8 0 5 4 8 9 8z"/><path d="M15 19c0-4 3.5-6.5 8-6.5 0 4-3.5 6.5-8 6.5z"/></svg></span>
-          <h3>지금 시작해도 OK</h3><p>언제 시작해도<br>늦지 않은 악기예요.</p>
-        </div>
-        <div class="freeD"><span class="badge">FREE</span>
-          <span class="ap-ic"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 22V7l13-3v15"/><circle cx="8" cy="22" r="3"/><circle cx="21" cy="19" r="3"/></svg></span>
-          <h3>자료는 무료</h3><p class="chips"><span>악보</span><span>예제 연주</span><span>MR</span></p>
-        </div>
-        <div>
-          <span class="ap-ic"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="15" cy="15" r="11"/><path d="M15 9v6l4.5 2.5"/></svg></span>
-          <h3>주 1회 55분</h3><p>4회 단위로 부담 없이.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="ap-sec">
     <div class="ap-wrap">
       <p class="ap-eyebrow">이런 분이라면</p>
       <h2 class="ap-h2">지금 못 쳐도 괜찮아요.<br>제대로 배우면 늘어요.</h2>
       <ul class="ap-who">
-        <li>베이스를 한 번도 만져 본 적 없는 분</li>
+        <li>베이스를 처음 잡아도, 자세부터 차근차근 1:1로</li>
+        <li>언제 시작해도 늦지 않아요</li>
         <li>좋아하는 곡을 직접 연주해 보고 싶은 분</li>
         <li>주말에 나만의 취미를 갖고 싶은 직장인</li>
         <li>혼자 연습하다 막혀서 제대로 배우고 싶은 분</li>
@@ -306,6 +286,7 @@ body { background: #ffffff; }
       <div class="ap-bar105" aria-label="전체 105강 중 핑거 83강, 슬랩 22강"><div>핑거 83강</div><div>슬랩</div></div>
       <p class="ap-bar105-cap">핑거로 기본기와 해머온 · 풀오프 · 슬라이드 · 고스트노트를 익힌 뒤 슬랩으로 넘어가요.</p>
       <div class="ap-flow">연습곡 <i>→</i> 실전곡</div>
+      <div class="ap-free"><span class="badge">FREE</span><b>자료는 무료</b><p class="chips"><span>악보</span><span>예제 연주</span><span>MR</span></p></div>
       <div class="ap-links">
         <!-- href 를 수업곡 연주 영상 주소로 바꿔 주세요 -->
         <a class="ap-link" href="#" target="_blank" rel="noopener">수업곡 연주 영상 보기</a>
@@ -376,7 +357,7 @@ body { background: #ffffff; }
         <a class="ap-ct i" href="https://www.instagram.com/wanbybass/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="20" cy="20" r="6" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="27.2" cy="12.8" r="1.8" fill="#fff"/></svg><span>인스타그램<small>@wanbybass</small></span></a>
         <a class="ap-ct k" href="https://pf.kakao.com/_CxckxnT" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#191600"/><path d="M20 10c-6.1 0-11 3.9-11 8.6 0 3 2 5.7 5 7.2l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.6.1 1.2.1 1.8.1 6.1 0 11-3.9 11-8.7S26.1 10 20 10z" fill="#fee500"/></svg><span>카카오채널<small>wanbybass</small></span></a>
       </div>
-      <p class="ap-foot">WANBY BASS LAB · 완비베이스랩<span class="ap-ver">v1.12</span></p>
+      <p class="ap-foot">WANBY BASS LAB · 완비베이스랩<span class="ap-ver">v1.13</span></p>
     </div>
   </section>
 
