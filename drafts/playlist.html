@@ -269,6 +269,14 @@ body { background: #ffffff; }
 .ap .ap-ringlg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 .ap .ap-desc { max-width: 30em; margin: 28px auto 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; text-wrap: balance; }
 .ap .ap-desc b { color: var(--ink); }
+.info{display:grid;gap:10px;margin-top:28px;text-align:left}
+@media(min-width:760px){.info{grid-template-columns:repeat(3,1fr)}}
+.ic{background:var(--gray);border-radius:20px;padding:20px 20px 18px}
+.ic .k{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--brand)}
+.ic b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;margin-top:6px}
+.ic p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.g{display:inline-block;background:linear-gradient(180deg,var(--brand),#2a8aa0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+@media(max-width:759px){.ic{display:grid;grid-template-columns:112px 1fr;column-gap:12px;align-items:center}.ic .k{grid-column:1/-1}.ic b{margin-top:2px;white-space:nowrap;font-size:22px}.ic p{margin-top:0}}
 </style><style>
 .ap .v{padding:64px 16px;text-align:center}
 .ap .v .wrap{max-width:880px;margin:0 auto}
@@ -295,12 +303,16 @@ body { background: #ffffff; }
 .it b{display:block;aspect-ratio:16/9;border-radius:4px;background:linear-gradient(135deg,#0f4c5c,#2a8aa0)}
 .yt{display:inline-block;font-size:13px;font-weight:700;color:#ff3b30;margin-top:12px}
 .lbl{font:700 15px/1 sans-serif;background:#0f4c5c;color:#fff;padding:12px 16px;margin:0}
-</style><div class="ap"><p class="lbl">시안 · 수업곡 재생목록 (랜덤 시작 · 기본 펼침)</p><div class="v"><div class="wrap">
+</style><div class="ap"><p class="lbl">시안 · 수업곡 재생목록 (랜덤 시작 · 텍스트 카드)</p><div class="v"><div class="wrap">
 <p class="ap-eyebrow">커리큘럼</p><h2 class="ap-h2">배운 건 바로,<br>음악이 됩니다.</h2>
-<div class="vp-head"><b>수업곡 연주 영상</b><button class="vp-tg" id="tg" aria-expanded="true">접기 ↑</button></div>
-<div class="vp-body" id="vb"><div><div class="pl"><div class="scr"><span class="play"></span><span class="now" id="now"></span></div>
+<div style="margin-top:32px"><div class="pl"><div class="scr"><span class="play"></span><span class="now" id="now"></span></div>
 <div class="side"><div class="hd">완비베이스랩 수업곡<span id="cnt"></span></div><div id="list"></div></div></div>
-<a class="yt" href="#">▶ YouTube에서 보기</a></div></div>
+<a class="yt" href="#">▶ YouTube에서 보기</a></div>
+<div class="info">
+<div class="ic"><span class="k">CURRICULUM</span><b><span class="g">105</span>강</b><p>핑거 83강 · 슬랩 22강<br>난이도에 맞춰 직접 제작</p></div>
+<div class="ic"><span class="k">MATERIALS</span><b>무료 자료</b><p>직접 연주한<br>악보 · 예제 연주 · MR</p></div>
+<div class="ic"><span class="k">CUSTOM</span><b>맞춤 수업</b><p>공연 · 발표 · CCM 등<br>목표별 · 단기 레슨 가능</p></div>
+</div>
 <p style="margin-top:16px;font-size:13px;color:#999">새로고침하면 처음 곡이 랜덤으로 바뀌어요 (시안용 가짜 영상)</p>
 </div></div>
 <script>
@@ -309,5 +321,4 @@ var cur=Math.floor(Math.random()*V.length),L=document.getElementById('list');
 document.getElementById('cnt').textContent=V.length+'개 동영상';
 function draw(){L.innerHTML='';V.forEach(function(v,i){var b=document.createElement('button');b.className='it'+(i==cur?' on':'');b.innerHTML='<i>'+(i==cur?'▶':i+1)+'</i><b></b><span>'+v.t+'</span>';b.onclick=function(){cur=i;draw()};L.appendChild(b)});document.getElementById('now').textContent=V[cur].t;var on=L.querySelector('.on'),sd=L.parentNode;sd.scrollTop=on.offsetTop-sd.querySelector('.hd').offsetHeight-8;}
 draw();
-document.getElementById('tg').onclick=function(){var b=document.getElementById('vb'),s=b.classList.toggle('shut');this.textContent=s?'펼치기 ↓':'접기 ↑';this.setAttribute('aria-expanded',!s)};
 </script></div></body></html>
