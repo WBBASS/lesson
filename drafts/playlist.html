@@ -286,14 +286,12 @@ body { background: #ffffff; }
 .vp-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s}
 .vp-body.shut{grid-template-rows:0fr}
 .vp-body>div{overflow:hidden}
-.pl{display:grid;margin-top:12px;border-radius:18px;overflow:hidden;background:#0b0f10;text-align:left}
-@media(min-width:760px){.pl{grid-template-columns:1.7fr 1fr}}
+.pl{display:grid;max-width:720px;margin:12px auto 0;border-radius:18px;overflow:hidden;background:#0b0f10;text-align:left}
 .scr{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0b3a46,#2a8aa0);display:grid;place-items:center;color:#fff}
 .scr .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center}
 .scr .play:before{content:"";border-left:20px solid var(--brand);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
 .scr .now{position:absolute;left:14px;bottom:12px;font-size:14px;font-weight:700}
 .side{background:#16191b;color:#fff;max-height:300px;overflow-y:auto}
-@media(min-width:760px){.side{max-height:none;height:0;min-height:100%}}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid #2a2e30;font-size:14px;font-weight:700;position:sticky;top:0;background:#16191b}
 .hd span{font-size:12px;font-weight:500;color:#9aa3a6;white-space:nowrap}
 .it{display:grid;grid-template-columns:22px 64px 1fr;gap:8px;align-items:center;padding:8px 12px;font-size:13px;cursor:pointer;width:100%;border:0;background:none;color:#fff;text-align:left;font-family:inherit}
@@ -319,6 +317,6 @@ body { background: #ffffff; }
 var V=[];for(var i=1;i<=15;i++)V.push({t:'수업곡 '+i});
 var cur=Math.floor(Math.random()*V.length),L=document.getElementById('list');
 document.getElementById('cnt').textContent=V.length+'개 동영상';
-function draw(){L.innerHTML='';V.forEach(function(v,i){var b=document.createElement('button');b.className='it'+(i==cur?' on':'');b.innerHTML='<i>'+(i==cur?'▶':i+1)+'</i><b></b><span>'+v.t+'</span>';b.onclick=function(){cur=i;draw()};L.appendChild(b)});document.getElementById('now').textContent=V[cur].t;var on=L.querySelector('.on'),sd=L.parentNode;sd.scrollTop=on.offsetTop-sd.querySelector('.hd').offsetHeight-8;}
+function draw(){L.innerHTML='';V.forEach(function(v,i){var b=document.createElement('button');b.className='it'+(i==cur?' on':'');b.innerHTML='<i>'+(i==cur?'▶':i+1)+'</i><b></b><span>'+v.t+'</span>';b.onclick=function(){cur=i;draw()};L.appendChild(b)});document.getElementById('now').textContent=V[cur].t;var on=L.querySelector('.on'),sd=L.parentNode;sd.scrollTop+=on.getBoundingClientRect().top-sd.getBoundingClientRect().top-sd.querySelector('.hd').offsetHeight;}
 draw();
 </script></div></body></html>
