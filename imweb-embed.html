@@ -10,6 +10,11 @@
     if (e.data && e.data.type === 'wanby-lesson-height') {
       f.style.height = e.data.height + 'px';
     }
+    if (e.data && e.data.type === 'wanby-lesson-scroll') {
+      // 아임웹 상단 고정 메뉴에 가리지 않게 조금 위에서 멈춤
+      var y = f.getBoundingClientRect().top + window.pageYOffset + e.data.top - 110;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   });
 })();
 </script>
