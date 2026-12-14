@@ -271,6 +271,32 @@ body { background: #ffffff; }
 .ap .ap-ringlg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 .ap .ap-desc { max-width: 30em; margin: 28px auto 0; font-size: 16px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; text-wrap: balance; }
 .ap .ap-desc b { color: var(--ink); }
+.ap .vp { max-width: 720px; margin: 36px auto 0; border-radius: 18px; overflow: hidden; background: #0b0f10; text-align: left; }
+.ap .vp-scr { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.ap .vp-scr iframe, .ap .vp-cover, .ap .vp-cover img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ap .vp-cover { padding: 0; background: #000; cursor: pointer; display: grid; place-items: center; }
+.ap .vp-cover img { object-fit: cover; opacity: .85; }
+.ap .vp-play { position: relative; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; }
+.ap .vp-play::before { content: ""; border-left: 20px solid var(--brand); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 6px; }
+.ap .vp-now { position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: 15px; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.ap .vp-side { background: #16191b; color: #fff; max-height: 300px; overflow-y: auto; }
+.ap .vp-hd { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #2a2e30; background: #16191b; font-size: 14px; font-weight: 700; }
+.ap .vp-hd span { font-size: 12px; font-weight: 500; color: #9aa3a6; white-space: nowrap; }
+.ap .vp-grp { padding: 12px 14px 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #9fd0da; }
+.ap .vp-it { display: grid; grid-template-columns: 22px 72px 1fr; gap: 10px; align-items: center; width: 100%; padding: 7px 12px; border: 0; background: none; color: #fff; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.ap .vp-it:hover { background: #1f2325; }
+.ap .vp-it.on { background: #24292b; }
+.ap .vp-it i { font-style: normal; font-size: 12px; color: #9aa3a6; text-align: center; }
+.ap .vp-it img { width: 72px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #2a2e30; }
+.ap .vp-yt { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: #e0322a; }
+.ap .vp-info { display: grid; gap: 10px; margin-top: 28px; text-align: left; }
+@media (min-width: 760px) { .ap .vp-info { grid-template-columns: repeat(3, 1fr); } }
+.ap .vp-info .ic { background: var(--gray); border-radius: 20px; padding: 20px 20px 18px; }
+.ap .vp-info .k { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--brand); }
+.ap .vp-info b { display: block; font-size: 24px; font-weight: 700; letter-spacing: -.03em; margin-top: 6px; }
+.ap .vp-info p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.ap .vp-info .g { display: inline-block; background: linear-gradient(180deg, var(--brand), #2a8aa0); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+@media (max-width: 759px) { .ap .vp-info .ic { display: grid; grid-template-columns: 112px 1fr; column-gap: 12px; align-items: center; } .ap .vp-info .k { grid-column: 1 / -1; } .ap .vp-info b { margin-top: 2px; white-space: nowrap; font-size: 22px; } .ap .vp-info p { margin-top: 0; } }
 </style>
 
 <div class="ap">
@@ -318,49 +344,15 @@ body { background: #ffffff; }
     <div class="ap-wrap">
       <p class="ap-eyebrow">커리큘럼</p>
       <h2 class="ap-h2">배운 건 바로,<br>음악이 됩니다.</h2>
-      <div class="ap-ring" role="img" aria-label="전체 105강 중 핑거 83강, 슬랩 22강"><svg width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="90" fill="none" stroke="#9fd0da" stroke-width="14"/><circle cx="110" cy="110" r="90" fill="none" stroke="#1a6a7e" stroke-width="14" stroke-dasharray="447.0 565.5"/></svg><div class="c"><b>105<small>강</small></b><span>전체 강의</span></div></div>
-      <div class="ap-ringlg"><span><i style="background:#1a6a7e"></i>핑거 83강</span><span><i style="background:#9fd0da"></i>슬랩 22강</span></div>
-      <p class="ap-desc">총 <b>105강</b>의 커리큘럼을 난이도에 맞춰 직접 만들었어요.<br>직접 연주한 <span style="white-space:nowrap"><b>악보 · 예제 연주 · MR</b>까지</span> 모두 드려요.</p>
-      <p class="ap-note">공연·발표·CCM처럼 목표가 따로 있어도 괜찮아요. 맞춤 수업과 단기 레슨도 가능해요.</p>
-      <div class="ap-links">
-        <!-- href 를 수업곡 연주 영상 주소로 바꿔 주세요 -->
-        <a class="ap-link" href="#" target="_blank" rel="noopener">수업곡 연주 영상 보기</a>
+      <div class="vp">
+        <div class="vp-scr" id="vpScr"><button type="button" class="vp-cover" id="vpCover" aria-label="영상 재생"><img id="vpImg" alt=""><span class="vp-play"></span><span class="vp-now" id="vpNow"></span></button></div>
+        <div class="vp-side" id="vpSide"><div class="vp-hd">완비베이스랩 수업곡<span id="vpCnt"></span></div><div id="vpList"></div></div>
       </div>
-    </div>
-  </section>
-
-  <section class="ap-sec ap-sec--price ap-sec--gray" id="ap-price">
-    <div class="ap-wrap">
-      <h2 class="ap-h2">레슨비와 시간</h2>
-      <div class="pc-grid">
-        <div class="pc-card">
-          <div class="pc-ttl"><span class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg></span><h3>레슨비<small>취미 레슨 · 4회 기준</small></h3></div>
-          <p class="pc-price"><b>180,000</b><span>원</span></p>
-          <ul class="pc-chips"><li>신용카드</li><li>체크카드</li><li>삼성페이</li><li>애플페이</li><li>현금</li><li>계좌이체</li><li>현금영수증</li></ul>
-          <ul class="pc-meta">
-            <li><i>수업</i><span>주 1회 55분 · 1:1</span></li>
-            <li><i>장소</i><span>신림역 · 당곡역 도보 5분</span></li>
-            <li><i>대상</i><span>성인 · 전문·입시는 별도 문의</span></li>
-          </ul>
-          <p class="pc-ok"><i aria-hidden="true"></i>본 개인레슨은 정식으로 사업자등록을 마치고 운영하고 있습니다.</p>
-        </div>
-        <div class="pc-card">
-          <div class="pc-ttl"><span class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><h3>시간표</h3></div>
-          <!-- 레슨 요일이 늘어나면 해당 요일의 class="off" 를 "on" 으로 바꿔 주세요 -->
-          <ul class="pc-days" aria-label="레슨 요일">
-            <li class="off">월</li><li class="off">화</li><li class="off">수</li><li class="off">목</li><li class="off">금</li><li class="on">토</li><li class="off">일</li>
-          </ul>
-          <!-- 마감되면 class 에 closed 를 붙이고 <em>마감</em> 으로 바꿔 주세요 -->
-          <div class="pc-box">
-            <div class="pc-slot closed"><time>13:00<small>– 13:55</small></time><em>마감</em></div>
-            <div class="pc-slot"><time>14:00<small>– 14:55</small></time><em>레슨가능</em></div>
-            <div class="pc-slot"><time>15:00<small>– 15:55</small></time><em>레슨가능</em></div>
-            <div class="pc-slot"><time>16:00<small>– 16:55</small></time><em>레슨가능</em></div>
-            <div class="pc-slot"><time>17:00<small>– 17:55</small></time><em>레슨가능</em></div>
-            <p class="pc-upd">업데이트 26.09.02</p>
-          </div>
-          <p class="pc-note">현재는 <b>토요일</b>에만 레슨을 진행하고 있으며, 레슨 요일은 점차 늘어날 예정입니다.</p>
-        </div>
+      <a class="vp-yt" id="vpYt" href="https://www.youtube.com/" target="_blank" rel="noopener">▶ YouTube에서 보기</a>
+      <div class="vp-info">
+        <div class="ic"><span class="k">CURRICULUM</span><b><span class="g">105</span>강</b><p>핑거 83강 · 슬랩 22강<br>난이도에 맞춰 직접 제작</p></div>
+        <div class="ic"><span class="k">MATERIALS</span><b>무료 자료</b><p>직접 연주한<br>악보 · 예제 연주 · MR</p></div>
+        <div class="ic"><span class="k">CUSTOM</span><b>맞춤 수업</b><p>공연 · 발표 · CCM 등<br>목표별 · 단기 레슨 가능</p></div>
       </div>
     </div>
   </section>
@@ -392,7 +384,7 @@ body { background: #ffffff; }
         <a class="ap-ct i" href="https://www.instagram.com/wanbybass/" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="20" cy="20" r="6" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="27.2" cy="12.8" r="1.8" fill="#fff"/></svg><span>인스타그램<small>@wanbybass</small></span></a>
         <a class="ap-ct k" href="https://pf.kakao.com/_CxckxnT" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#191600"/><path d="M20 10c-6.1 0-11 3.9-11 8.6 0 3 2 5.7 5 7.2l-1.1 4c-.1.4.3.7.6.5l4.7-3.1c.6.1 1.2.1 1.8.1 6.1 0 11-3.9 11-8.7S26.1 10 20 10z" fill="#fee500"/></svg><span>카카오채널<small>wanbybass</small></span></a>
       </div>
-      <p class="ap-foot">WANBY BASS LAB · 완비베이스랩<span class="ap-ver">v1.31</span></p>
+      <p class="ap-foot">WANBY BASS LAB · 완비베이스랩<span class="ap-ver">v1.32</span></p>
     </div>
   </section>
 
@@ -441,6 +433,38 @@ body { background: #ffffff; }
 <style>.in-frame .ap-bar { display: none !important; } .in-frame .ap { padding-bottom: 0 !important; }</style>
 <script>
 document.querySelectorAll('.ap a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);if(!id)return;a.addEventListener('click',function(e){var t=document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});});});
+</script>
+<script>
+(function(){
+  var V=[["연습곡","2-4","zkp1IjCBcgk"],["연습곡","3-4","fxFiW-2lYIo"],["연습곡","5-3","zEiKKJZBHPM"],["연습곡","7-5","hVs8ie_rJGk"],["연습곡","8-4","BJ1JRT8wBKU"],["실전곡","1-3","sDUDBC-FZf8"],["실전곡","4-4","kNucyPHCNv4"],["실전곡","6-3","X86sWXoqPOg"],["실전곡","9-5","uIs8_GSL9Jw"],["실전곡","10-3","mEci0V9r1QQ"],["슬랩","4-4","M8jrAHjBSOk"],["슬랩","5-3","limWx2OP6zo"],["슬랩","5-4","wbiCpecESA8"]];
+  var list=document.getElementById('vpList'); if(!list) return;
+  var scr=document.getElementById('vpScr'), side=document.getElementById('vpSide'), yt=document.getElementById('vpYt');
+  var cur=Math.floor(Math.random()*V.length);
+  document.getElementById('vpCnt').textContent=V.length+'개 동영상';
+  function title(v){return v[0]+' '+v[1];}
+  function cover(){
+    var v=V[cur];
+    scr.innerHTML='<button type="button" class="vp-cover" aria-label="'+title(v)+' 재생"><img src="https://i.ytimg.com/vi/'+v[2]+'/hqdefault.jpg" alt=""><span class="vp-play"></span><span class="vp-now">'+title(v)+'</span></button>';
+    scr.firstChild.onclick=function(){play(cur);};
+    yt.href='https://youtu.be/'+v[2];
+  }
+  function play(i){
+    cur=i; var v=V[i];
+    scr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v[2]+'?autoplay=1&rel=0&playsinline=1" title="'+title(v)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    yt.href='https://youtu.be/'+v[2]; draw();
+  }
+  function draw(){
+    list.innerHTML=''; var g='';
+    V.forEach(function(v,i){
+      if(v[0]!==g){g=v[0];var h=document.createElement('div');h.className='vp-grp';h.textContent=g;list.appendChild(h);}
+      var b=document.createElement('button');b.type='button';b.className='vp-it'+(i===cur?' on':'');
+      b.innerHTML='<i>'+(i===cur?'▶':(i+1))+'</i><img loading="lazy" src="https://i.ytimg.com/vi/'+v[2]+'/mqdefault.jpg" alt=""><span>'+title(v)+'</span>';
+      b.onclick=function(){play(i);};list.appendChild(b);
+    });
+  }
+  cover(); draw();
+  var on=list.querySelector('.on'); if(on) side.scrollTop+=on.getBoundingClientRect().top-side.getBoundingClientRect().top-side.querySelector('.vp-hd').offsetHeight-30;
+})();
 </script>
 </body>
 </html>
